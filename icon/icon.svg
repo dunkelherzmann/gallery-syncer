@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Gallery Syncer: a photo joined by a round sync badge, one flat white glyph centred on one saturated tile, in
+       the style of Herbert's icon references (herberts-preferences/references/app-icons, design.md rule 5). Every
+       badge part is at least 64 units (1 px at 16 px); the 16 and 32 px sizes use icon-small.svg.
+       macOS icon grid: an 824-pt rounded square centred on a 1024 canvas. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#2F8CF0"/>
+  <!-- The photo: a white card with the tile's blue cut out as a sun and a hill -->
+  <rect x="208" y="272" width="400" height="288" rx="48" fill="#FFFFFF"/>
+  <circle cx="512" cy="352" r="40" fill="#2F8CF0"/>
+  <path d="M240 528 L336 400 L432 528 Z" fill="#2F8CF0"/>
+  <!-- The sync badge over the card's corner: a ring of tile blue (64 wide), a white disc, one clockwise arrow -->
+  <circle cx="656" cy="592" r="224" fill="#2F8CF0"/>
+  <circle cx="656" cy="592" r="160" fill="#FFFFFF"/>
+  <path d="M656 512 A80 80 0 1 1 576 592" fill="none" stroke="#2F8CF0" stroke-width="56" stroke-linecap="butt"/>
+  <path d="M512 600 L640 600 L576 520 Z" fill="#2F8CF0"/>
+</svg>

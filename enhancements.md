@@ -1,0 +1,88 @@
+# Enhancements
+
+- [x] 2026-11-28 (Mac, Linux, Windows): A Rust egui app that uploads photos, videos and their metadata to an Immich server the same way the Immich Android and iOS apps do, signing in with the server's URL, email and password like the mobile app. Work locally until there is a working prototype. Working on all three and published 2026-11-29 (0.1.157, #1).
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-11-28 (Mac, Linux, Windows): Upload every asset inside a chosen folder (and its subfolders) to the Immich server.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [ ] 2026-11-28 (Mac, Linux, Windows): Transfer assets from iCloud Photos to Immich and from Immich to iCloud Photos, if a way can be found.
+  - [ ] Mac
+  - [x] Linux
+  - [x] Windows
+- [ ] 2026-11-28 (Mac, Linux, Windows): Transfer assets from Google Photos to Immich and from Immich to Google Photos, if a way can be found.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [x] 2026-11-28: Evaluate apps whose components can do part or all of this, including apps made for other purposes: what their components can do for us matters, not what the apps are for.
+- [x] 2026-11-28: Evaluate whether direct transfers are possible (Google Photos → Immich, Immich → Google Photos, iCloud Photos → Immich, Immich → iCloud Photos), look for existing apps that already do them, and see whether codigus can get us that functionality.
+- [x] 2026-11-28: Evaluate these tools for Google Photos → Immich: GooglePhotosTakeoutHelper, GooglePhotosMatcher, digiKam's Google Photos import, gitmoo-goog, the Photos+ Chrome extension and googlephotos2nextcloud; a downloader plus our own upload, treating the files as local assets, is an acceptable route.
+- [x] 2026-11-28: Look into connectors that work through Apple's and Google's own Mac apps; a private, Mac-only app (just for Herbert) is acceptable if that is what it takes.
+- [ ] 2026-11-28 (Mac, Linux, Windows): Transfers both ways between a local folder, Google Photos, iCloud Photos and Immich, and any other combination of them (folder ⇄ Google, folder ⇄ iCloud, Google ⇄ iCloud) where it is possible without too much complexity. Mockups approved.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Mac, Linux, Windows): Automatic albums for the media that goes into Immich, the way Apple Photos makes them on its own (trips, events, people, pets, themes): either Claude through an MCP connector or a lightweight local AI model built into the app, whichever does it well.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Mac, Linux, Windows): The automatic-albums AI connector works with Claude, Codex, Antigravity, and local models such as Ollama, where doable.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Linux), found in testing: Keep on Top on GNOME Wayland, which ignores an app's own request: the app installs its own GNOME Shell helper (`keep-on-top@gallerysyncer.org`) and asks it over the session bus. Installing and the "log out and back in once" message are checked on the Linux machine; that the window then stays above others needs a fresh login there, not done yet (it would close Herbert's open windows).
+  - [ ] Linux
+- [ ] 2026-11-28 (Linux), found in testing: the portable Linux variant (a single binary to run without installing), beside the Flatpak (product rule: two variants per system).
+  - [ ] Linux
+- [x] 2026-11-29: Import the Google OAuth client JSON (each person's own: the file is the app's ID, not an account) for any use of the Google routes: `gallery-syncer google-client <file.json>` keeps it in the vault (the window's Google Account sheet will add the same, with its mockup). Guide `docs/google-cloud-setup.md` with every step; helper scripts `scripts/google-cloud-setup.sh` and `.ps1` open each page in order and import the file (Google has no API for the consent screen or a Desktop client, so those steps can't be fully automated; with gcloud signed in, the project and APIs are).
+- [x] 2026-11-29: An exit option at the end of the ☰ menu: Quit Gallery Syncer (⌘Q) on the Mac, Quit (Ctrl+Q) on Linux, Exit on Windows.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-11-29: Google Photos in the window's To list ("I don't see a way to send pictures to Google in the target options"). Built and installed as 0.1.81–0.1.83: Google Photos in the To list with its album pop-up and favourites notice, the routes, and the commands google-login, google-logout, immich-to-google, photos-to-google and transfer --to google. The Google Account sheet (approved mockups) is built on the Mac: ☰ → Google Account… and the notice line's Sign In… import the client, sign in in the browser (Copy Link, Cancel), sign out with the token revoked at Google, show the Testing end date and an ended sign-in; Setup Guide opens the guide in the browser. Tick once installed and the Linux and Windows pictures are drawn. Done: the to-google and google-account pictures are drawn on all three, and 0.1.157 is installed on all three (#2).
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-11-29: Drag and drop files and/or folders on the main window's list box to upload them ("Add the ability to drag and drop files and or folders inside this box to upload"): one or several files, folders, or a mix become the source for whatever To is chosen, whatever the box's message says. Built and installed as 0.1.104: the box reads "Choose a source, or drop files or folders here"; several items show as "N items" in the From slot; on Google Takeout or Apple Export, dropped archives and unpacked folders are that export. On Linux the window runs through XWayland (0.1.109) so drops reach it.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-11-29: A small picture of the file when the pointer rests on a row of the main window's list ("is it possible to add a pop-up thumbnail view of a file if I hover the pointer over it in from the list?"), beside the row's hover text, for every source: photos, and a frame of videos where the system can give one. Built as 0.1.125 (Windows), 0.1.126 (Linux) and 0.1.127 (Mac): a 160-point picture left of the path (approved mockup), from the Mac's ImageIO, AVFoundation and PhotoKit, Windows' shell thumbnails, and on Linux the image crate, GNOME's thumbnail cache or GStreamer; Takeout .zip entries and Immich's own thumbnail on all three; a video shows a play mark and its length; no picture possible shows a plain mark.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-11-29: The buttons at the bottom right in the order Start · Pause · Clear · Cancel, with a new Clear button that empties the list ("I noticed there currently is no quick way to do this"). Built as 0.1.131 (Mac) and 0.1.134 (Linux, Windows): Clear empties the list and forgets the source, back to the drop box; the destination stays; dimmed while running; also ☰ → Transfer → Clear (⌘K, Ctrl+K off the Mac).
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-11-29: A Date column next to State in the main window's list, read from each file's own metadata ("Add a new column next to State, "Date" and make it so that it reads the date and time from the file's metadata"), and sorting the list by Name, Size, State and Date ("Add the ability to sort the list based on Name, Size, State, and Date"). Built and installed as 0.1.146 (Linux) and 0.1.147 (Mac, Windows).
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-11-29: Google Drive as a destination ("Add the ability to send files into Google Drive into a Top level folder called Syncer and then use albums as sub-folders"): files go into a top-level Drive folder named Syncer, one sub-folder per album. Drive says what it already has; the capture date, description, favourite (as Drive's star) and an `.xmp` sidecar go with each file; needs a new Google sign-in (Drive's `drive.file` permission). Built and installed as 0.1.146 (Linux) and 0.1.147 (Mac, Windows). Live test on 2026-11-29 (0.1.147, Mac, his account): `drive.file` added on the consent screen, signed in again; 10 files from two folders went into a new top-level Syncer folder with their dates; sending the 9-file folder again found all 9 already there and sent nothing. Album sub-folder checked live too (0.1.151): a one-photo Takeout with the album "Gallery Syncer Test" went into Syncer → Gallery Syncer Test, starred, with its capture date and an `.xmp` sidecar.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-11-29: Sanitize the repo with the Prime Directive and publish it as a public GitHub repo with the latest release files ("use prime directive to sanitize the gallery syncer repo and then push it to a public github repo with the latest releases/assets"): history scanned for secrets and private data, README with install steps, MIT licence, release files built on each system (Mac .app zip, Linux Flatpak, Windows installer, zip and install script). Published 2026-11-29 as https://github.com/dunkelherzmann/gallery-syncer (main protected by the "Protect main" ruleset), release v0.1.157 with the Mac zip, Linux Flatpak, Windows installer, zip and install script built on each machine (#1); the second security review's HEIF crash fixed first. Installed from the release on Linux and Windows (the one-line install script).
+- [ ] 2026-12-03 (Mac, Linux, Windows): **Translate the app with a language file: export the English one, translate its entries 1:1, import it back.** His words: "For all apps, add the ability to export the english language file and change 1:1 the text entries to the desired language so that any person or AI agent can translate the app to any other language and then import that language file into the app". Every text the app shows moves into one English language file, one entry per text (a fixed key and its English words); Settings gets Export English Language File… and Import Language File…, and an imported file joins the language list (an entry it leaves out shows in English). The file format, the checks on import and the commands are the ones planned for Herb's Download Manager (its `enhancements.md`, same date), so every app takes the same file.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [x] 2026-12-04 (Mac): Requested: "Commit them". The automatic-albums mockups drawn on 2026-11-28 (round 5: Automatic Albums window, its empty, making, menu, ML-off and unreachable states, and Settings' "Automatic albums" section, light and dark) and their notes in design/layout.md and design/references.md, left uncommitted for a week, are now in design/. They're still waiting for his approval before anything is built. #9
+  - [x] Mac
+- [ ] 2026-12-06 (Mac): **`scripts/mutants.sh`, as the other Rust repos have** (*found in review*, the 2026-12-02 sweep and the 2026-12-06 drafts review: the setup standard runs `cargo mutants` on core changes, and this repo has no script for it).
+  - [ ] Mac
+- [ ] 2026-12-06 (Mac, Linux, Windows): **A check of every pull request on all three systems through GitHub Actions** (free here: the repo is public) (*found in review*, the 2026-11-30 caveats G48, G39, G30). There is no `.github/workflows` at all: the Mac's `check.sh` never compiles the `cfg(windows)`/`cfg(linux)` code (a changed shared signature breaks the other systems unseen), and the workers' `cargo test` is run by hand.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-12-06 (Mac, Linux, Windows): **A release script** (*found in review*, the 2026-11-30 caveats G44). A release is five files from three machines at one tagged commit, gathered by hand; Herb's Download Manager has `scripts/release.sh` for the same job.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-12-06 (Mac, Linux, Windows): **Rename the app Gallery Syncer.** Herbert's "yes" to the Commander's recommendation (the usual software spelling, no misreading). Every name changes: the window and menus, the commands (`gallery-syncer`), the `GALLERY_SYNCER_…` variables, the app ids and packages, the data folder, the Drive folder (Syncer), the docs and the GitHub repo. He chose to leave the old name out entirely rather than carry data over ("Remove it, data not moved"): the renamed app starts with empty data, and the old data folder stays where it was. The new public repo `dunkelherzmann/gallery-syncer` starts from one clean commit and the old repo is deleted ("don't hold onto retired repos, delete them so far as a copy of the new repo exists, sanitize locally too"); his OK for the first Gallery Syncer release: "Yes, record my ok now" and "Yes, all of it".
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
