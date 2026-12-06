@@ -186,7 +186,7 @@ on it.
 | R5 | Fixed 160 × 160 slot, picture fitted inside | Ours: the box must not jump while the picture loads or between rows | Ours. |
 | R6 | Where each source's picture comes from | Ours (sources note below) | Ours. |
 
-Sources (R6): **Folder** and **Apple Export**: the system's own thumbnailer (macOS Quick Look thumbnails, Windows
+Sources (R6): **Folder** and **iCloud Photos Copy**: the system's own thumbnailer (macOS Quick Look thumbnails, Windows
 Shell thumbnails, the freedesktop thumbnail cache on Linux, else our decoder for JPEG/PNG), video frames the same
 way. **Google Takeout**: `.zip` entries are read directly; `.tgz` is read start to end only, so no picture (mark);
 archives still on Google Drive: no picture. **Immich**: the server's own small thumbnail for the asset (one request,
