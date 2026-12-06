@@ -82,7 +82,7 @@
   - [ ] Mac
   - [ ] Linux
   - [ ] Windows
-- [ ] 2026-12-06 (Mac, Linux, Windows): **Rename the app Gallery Syncer.** Herbert's "yes" to the Commander's recommendation (the usual software spelling, no misreading). Every name changes: the window and menus, the commands (`gallery-syncer`), the `GALLERY_SYNCER_…` variables, the app ids and packages, the data folder, the Drive folder (Syncer), the docs and the GitHub repo. He chose to leave the old name out entirely rather than carry data over ("Remove it, data not moved"): the renamed app starts with empty data, and the old data folder stays where it was. The new public repo `dunkelherzmann/gallery-syncer` starts from one clean commit and the old repo is deleted ("don't hold onto retired repos, delete them so far as a copy of the new repo exists, sanitize locally too"); his OK for the first Gallery Syncer release: "Yes, record my ok now" and "Yes, all of it".
-  - [ ] Mac
-  - [ ] Linux
-  - [ ] Windows
+- [ ] 2026-12-06 (Mac, Linux, Windows): **Rename the app Gallery Syncer.** Herbert's "yes" to the Commander's recommendation (the usual software spelling, no misreading). Every name changes: the window and menus, the commands (`gallery-syncer`), the `GALLERY_SYNCER_…` variables, the app ids and packages, the data folder, the Drive folder (Syncer), the docs and the GitHub repo. He chose to leave the old name out entirely rather than carry data over ("Remove it, data not moved"): the renamed app starts with empty data, and the old data folder stays where it was. The new public repo `dunkelherzmann/gallery-syncer` starts from one clean commit and the old repo is deleted ("don't hold onto retired repos, delete them so far as a copy of the new repo exists, sanitize locally too"); his OK for the first Gallery Syncer release: "Yes, record my ok now" and "Yes, all of it". Shipped as release v0.2.0, installed on all three.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
