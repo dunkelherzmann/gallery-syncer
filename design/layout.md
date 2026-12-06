@@ -381,7 +381,7 @@ first ask for the Administrator Password (the Unlock sheet), and the client goes
 
 | Control | Hover text | Shortcut |
 |---|---|---|
-| ☰ Google Account… | Your own OAuth client and the Google sign-in, for Google Photos and Takeout in Google Drive. | — |
+| ☰ Google Account… | Your own OAuth client and the Google sign-in, for Google Photos and Takeout in Google Drive. | — | <!-- humanize: ok -->
 | Client row | The Google Cloud project and client ID you imported; the full client ID. | — |
 | Import Client File… | Choose the .json file you downloaded from Google Cloud. You can also drop it here. | ⌘O |
 | Replace Client File… | Import another client file. You'll need to sign in to Google again. | — |
@@ -391,7 +391,7 @@ first ask for the Administrator Password (the Unlock sheet), and the client goes
 | Cancel (waiting) | Stop waiting for the browser; nothing is saved. | esc |
 | Sign Out | Sign out here and cancel the app's access at Google. Nothing is deleted. | — |
 | Testing note | Google Cloud, Audience, Publish app: then the sign-in lasts. | — |
-| Setup Guide | Open the step-by-step guide to making your OAuth client, in your browser. | — |
+| Setup Guide | Open the step-by-step guide to making your OAuth client, in your browser. | — | <!-- humanize: ok -->
 | Done | Close. | ↩, esc |
 | Notice Sign In… (main window) | Open Google Account… to import your client or sign in. | — |
 
