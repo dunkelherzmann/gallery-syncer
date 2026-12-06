@@ -80,7 +80,7 @@ A source and destination that are the same place (Immich to Immich, Google to Go
 - The user picks a folder by button or by dropping it on the window. Subfolders are included, and hidden files and
   folders are left out. Files, several folders, or a mix of both can also be dropped on the window: they become the
   source as one, for whatever destination is chosen (a dropped folder keeps its name at the front of its files' paths).
-  On Google Takeout or Apple Export, dropped archives and unpacked folders are that export instead.
+  On Google Takeout or iCloud Photos Copy, dropped archives and unpacked folders become that source instead.
 - Before uploading, the window shows how many photos and videos it found, their total size, and how many the server
   already has.
 
@@ -116,7 +116,7 @@ A source and destination that are the same place (Immich to Immich, Google to Go
   of that name. The CSV's creation date is only to the minute, so it stands in for the file's own time and a date
   inside the file wins. Location and description stay inside the files: the export has no column for them. A HEIC
   or JPEG and a MOV of the same name are a Live Photo. Rows are matched within their own part, since two parts can
-  each hold an `IMG_0001.HEIC`. In the window, the From list shows **Apple Export** in place of iCloud Photos on
+  each hold an `IMG_0001.HEIC`. In the window, the From list shows **iCloud Photos Copy** in place of iCloud Photos on
   Linux, and beside it on Windows.
 - **On Windows, iCloud Photos is the iCloud for Windows Photos folder** (`Pictures\iCloud Photos\Photos`), which
   Apple's app keeps in step with iCloud Photos. As a source it is read like any folder (section 3.1); files kept
@@ -200,7 +200,7 @@ A source and destination that are the same place (Immich to Immich, Google to Go
 One window. Its header row has the server picker with sign-in state, the 📌 Keep on Top button and, at the right
 end, ☰. Below it:
 
-- **From** and **To** pickers. Sources: Folder, iCloud Photos (Mac) or Apple export, Google Takeout, Immich.
+- **From** and **To** pickers. Sources: Folder, iCloud Photos (Mac) or iCloud Photos Copy, Google Takeout, Immich.
   Destinations: Immich, iCloud Photos (Mac), Google Photos, Folder.
 - **Scan summary:** photos, videos, total size, already on the destination, to transfer.
 - **Transfer list:** one row per file, with name, size, state (waiting, hashing, uploading %, done, already
@@ -244,7 +244,7 @@ export of iCloud Photos; these two are sources only). Passwords never
 go on the command line: the Administrator Password comes from `GALLERY_SYNCER_PASSWORD` or a prompt, the Immich
 password from `IMMICH_PASSWORD` or a prompt. `GALLERY_SYNCER_DATA` points the app at another data folder (the
 tests use a private one). Exit codes: 0 done, 1 an error, 2 wrong usage, 3 some files failed. A new
-Administrator Password needs at least 8 characters. `import-apple-export <zip>...` uploads Apple's export to the
+Administrator Password needs at least 8 characters. `import-apple-export <zip>...` uploads Apple's copy to the
 current server; `immich-to-google` comes with its route.
 
 `gallery-syncer mcp` is the built-in MCP server (stdio, one JSON-RPC message per line) for automatic albums:

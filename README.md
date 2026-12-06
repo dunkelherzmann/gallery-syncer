@@ -5,7 +5,7 @@ computer, an [Immich](https://immich.app) server, iCloud Photos, Google Photos a
 Windows.
 
 - **Any source to any destination** where a free route exists: a folder, Immich, iCloud Photos, Google Photos (through
-  a Google Takeout export) or Apple's export of iCloud Photos, sent to a folder, Immich, iCloud Photos, Google Photos or Google Drive (a top-level Syncer folder, one
+  a Google Takeout export) or Apple's copy of iCloud Photos, sent to a folder, Immich, iCloud Photos, Google Photos or Google Drive (a top-level Syncer folder, one
   sub-folder per album).
 - **Uploads to Immich the way its phone apps do**: it signs in with the server's address, email and password, asks the
   server which files it already has, and sends only the rest. Live Photos stay paired.
@@ -29,7 +29,7 @@ done and what isn't is tracked in [enhancements.md](enhancements.md) and [bugs.m
 |---|---|---|---|
 | A folder | both ways | both ways | both ways |
 | Immich | both ways | both ways | both ways |
-| iCloud Photos | both ways, through the Photos library | from Apple's export only | from Apple's export, or both ways through the iCloud for Windows folder |
+| iCloud Photos | both ways, through the Photos library | from Apple's copy only | from Apple's copy, or both ways through the iCloud for Windows folder |
 | Google Photos | from a Takeout export; to Google Photos with your own Google client | same | same |
 | Google Drive | to Drive, with your own Google client | same | same |
 

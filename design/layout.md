@@ -36,10 +36,10 @@ beside each PNG). Markers on the pictures match the rows of `references.md`.
    📌 Keep on Top · ☰ (right end). The picker's menu (a standard menu, not drawn): the saved servers with a tick on
    the current one, then Sign In…, Sign Out.
 3. **Route row:** From picker · source slot · → · To picker · destination slot.
-   - From: Folder, iCloud Photos (Mac) or Apple Export (Linux, Windows), Google Takeout, Immich.
+   - From: Folder, iCloud Photos (Mac) or iCloud Photos Copy (Linux, Windows), Google Takeout, Immich.
    - Source slot by source: Folder = path + Choose…, or "N items" (every path in the hover text) when several files
      or folders are dropped on the window (one dropped file shows its path); Google Takeout = "3 archives" + Choose… (picks several
-     `.zip`/`.tgz` or a folder); Apple Export = the chosen part's name, or "N parts", + Choose… (picks the export's `.zip` parts; an unpacked
+     `.zip`/`.tgz` or a folder); iCloud Photos Copy = the chosen part's name, or "N parts", + Choose… (picks the copy's `.zip` parts; an unpacked
      export folder can be dropped on the window); iCloud Photos = the text "Photos library on this
      Mac"; Immich = album picker ("All albums" or the chosen albums, with tick boxes in its menu).
    - Google Takeout's slot starts with a pop-up: **Google Drive** (then the Google account's state and "N archives
@@ -342,8 +342,8 @@ block with its button at the right); its height follows its content (32 pt, then
 
 1. Title: Google Account.
 2. One line, two at this width: "Sending to Google Photos or Google Drive and reading Takeout from Google Drive need
-   your own Google Cloud client. It is free and made once, in about ten minutes."
-3. **Google Cloud client** (label above), a box with one row:
+   your own OAuth client. It is free and made once, in about ten minutes."
+3. **OAuth client** (label above), a box with one row:
    - None: hollow dot, "No client imported", under it "The .json file Google Cloud gives you (step 6 of the
      guide)." · **Import Client File…** (a file dialog for `.json`; dropping the file on the sheet does the same).
    - Imported: dot, the project ID (bold) and "Project", under it "Client ID" and the ID, shortened in the middle
@@ -381,7 +381,7 @@ first ask for the Administrator Password (the Unlock sheet), and the client goes
 
 | Control | Hover text | Shortcut |
 |---|---|---|
-| ☰ Google Account… | Your own Google Cloud client and the Google sign-in, for Google Photos and Takeout in Google Drive. | — |
+| ☰ Google Account… | Your own OAuth client and the Google sign-in, for Google Photos and Takeout in Google Drive. | — | <!-- humanize: ok -->
 | Client row | The Google Cloud project and client ID you imported; the full client ID. | — |
 | Import Client File… | Choose the .json file you downloaded from Google Cloud. You can also drop it here. | ⌘O |
 | Replace Client File… | Import another client file. You'll need to sign in to Google again. | — |
@@ -391,7 +391,7 @@ first ask for the Administrator Password (the Unlock sheet), and the client goes
 | Cancel (waiting) | Stop waiting for the browser; nothing is saved. | esc |
 | Sign Out | Sign out here and cancel the app's access at Google. Nothing is deleted. | — |
 | Testing note | Google Cloud, Audience, Publish app: then the sign-in lasts. | — |
-| Setup Guide | Open the step-by-step guide to making your Google Cloud client, in your browser. | — |
+| Setup Guide | Open the step-by-step guide to making your OAuth client, in your browser. | — | <!-- humanize: ok -->
 | Done | Close. | ↩, esc |
 | Notice Sign In… (main window) | Open Google Account… to import your client or sign in. | — |
 

@@ -70,7 +70,7 @@ impl AppleExportSource {
         } else if input.to_string_lossy().to_lowercase().ends_with(".zip") {
             self.read_zip(input, out)
         } else {
-            Err(format!("{} isn't part of Apple's export (a .zip file or the folder it unpacks to).", input.display()))
+            Err(format!("{} isn't part of Apple's copy (a .zip file or the folder it unpacks to).", input.display()))
         }
     }
 
@@ -164,7 +164,7 @@ pub fn csv_rows(text: &str) -> Vec<Vec<String>> {
     rows
 }
 
-/// Apple's export writes dates in English, to the minute, in GMT: "Saturday June 4,2022 12:11 PM GMT".
+/// Apple's copy writes dates in English, to the minute, in GMT: "Saturday June 4,2022 12:11 PM GMT".
 pub fn parse_date(text: &str) -> Option<DateTime<Utc>> {
     let mut t = text.trim();
     // The weekday first, when there is one.
@@ -212,7 +212,7 @@ pub fn read_album(text: &str) -> Vec<String> {
 
 impl Source for AppleExportSource {
     fn describe(&self) -> String {
-        format!("Apple's export ({} part{})", self.inputs.len(), if self.inputs.len() == 1 { "" } else { "s" })
+        format!("Apple's copy ({} part{})", self.inputs.len(), if self.inputs.len() == 1 { "" } else { "s" })
     }
 
     fn notes(&self) -> Vec<String> {
@@ -221,7 +221,7 @@ impl Source for AppleExportSource {
 
     fn list(&self) -> Result<Vec<Asset>, String> {
         if self.inputs.is_empty() {
-            return Err("Choose the parts of Apple's export first.".into());
+            return Err("Choose the parts of Apple's copy first.".into());
         }
         let mut entries = Vec::new();
         for input in &self.inputs {
@@ -425,7 +425,7 @@ mod tests {
         let d = tempfile::tempdir().unwrap();
         let f = d.path().join("notes.txt");
         std::fs::write(&f, "x").unwrap();
-        assert!(AppleExportSource::new(vec![f], None).list().unwrap_err().contains("isn't part of Apple's export"));
+        assert!(AppleExportSource::new(vec![f], None).list().unwrap_err().contains("isn't part of Apple's copy"));
         assert!(AppleExportSource::new(vec![], None).list().is_err());
     }
 }

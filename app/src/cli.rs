@@ -29,7 +29,7 @@ Commands:
   upload <folder>              Upload a folder (subfolders included) to the current server.
   import-takeout <archive>...  Upload a Google Takeout (its .zip or .tgz parts, or the unpacked folder) to the
                                current server, with each photo's date, place, favourite and albums.
-  import-apple-export <zip>... Upload Apple's export of iCloud Photos (privacy.apple.com; its .zip parts or the
+  import-apple-export <zip>... Upload Apple's copy of iCloud Photos (privacy.apple.com; its .zip parts or the
                                unpacked folder) to the current server, with favourites, hidden photos and albums.
   download <folder>            Download from the current server into a folder, a subfolder per album.
                                Option: --album <name> (repeat it; everything when left out).
@@ -43,7 +43,7 @@ Commands:
                                destination only: the folder Syncer at the top of Drive, a folder per album),
                                photos (photos:edited-originals also sends the
                                original of each edited photo), takeout:<archive>,<archive> and
-                               apple-export:<zip>,<zip> (Apple's export of iCloud Photos; sources only).
+                               apple-export:<zip>,<zip> (Apple's copy of iCloud Photos; sources only).
                                scan takes --from and --to the same way.
   status                       The current server, whether you're signed in, and what the app remembers.
   albums                       The automatic albums the current server's photos suggest (trips and events).
@@ -74,7 +74,7 @@ fn help() -> String {
         return HELP.to_string();
     }
     let swaps = [
-        ("Immich and the Mac's\nPhotos library (iCloud Photos), and from a Google Takeout.", "Immich and iCloud Photos\n(the iCloud for Windows folder), and from a Google Takeout or Apple's export."),
+        ("Immich and the Mac's\nPhotos library (iCloud Photos), and from a Google Takeout.", "Immich and iCloud Photos\n(the iCloud for Windows folder), and from a Google Takeout or Apple's copy."),
         ("Upload the Mac's Photos library (iCloud Photos) to the current server, with\n                               albums, favourites and Live Photos.", "Upload the iCloud for Windows Photos folder (iCloud Photos) to the current\n                               server."),
         ("Import from the current server into the Photos library (--album as for download).", "Copy from the current server into the iCloud for Windows Photos folder,\n                               which uploads it to iCloud Photos (--album as for download)."),
         ("photos (photos:edited-originals also sends the\n                               original of each edited photo)", "photos (the iCloud for Windows\n                               folder)"),
