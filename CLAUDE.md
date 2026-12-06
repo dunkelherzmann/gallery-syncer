@@ -21,7 +21,7 @@ findings fnd_1–17).
   command line (spec 5); `app/tests/cli.rs` runs the binary. `app/src/ui.rs` + `theme.rs`: the window (Folder,
   Google Takeout, Immich sources). `app/tests/window.rs`: kittest, snapshots in `app/tests/snapshots`
   (`UPDATE_SNAPSHOTS=true` after an approved change), copies in `target/pictures/`; tests set HOME to a test folder.
-- Tests: `scripts/check.sh` (gitleaks, cargo audit, tests and clippy on the Mac, Linux and Windows; `check.sh mac` for the Mac alone). Live tests (`core/tests/live_*.rs`) use the test
+- Tests: `scripts/check.sh` (gitleaks, cargo audit, tests and clippy on the Mac, Linux and Windows; `check.sh mac` for the Mac alone; a machine marked down by `slot.py down` is skipped as "skipped (down), owed" and its check added to the agent queue's `owed-checks.md`, `node --test scripts/check-down-test.mjs`). Live tests (`core/tests/live_*.rs`) use the test
   server from untracked `scripts/hosts.env`; they skip without it. The server keeps every run's uploads, so a live test
   must not depend on what is (or isn't) already there: `live_albums` picks a year no photo on the server has.
 - Server quirk: with `sidecarData`, don't send the `filename` field (the server checks the sidecar's type against it).
