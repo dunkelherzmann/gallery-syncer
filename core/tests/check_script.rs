@@ -40,6 +40,8 @@ fn mac_line(output: &str) -> String {
     };
     stub("cargo", &format!("[ \"$1\" = test ] && cat '{}'; exit 0", d.path().join("test-output.txt").display()));
     stub("gitleaks", "exit 0");
+    // The Mac step first runs check.sh's own test with node; this copy has no test file to run.
+    stub("node", "exit 0");
 
     let out = Command::new("sh")
         .arg(scripts.join("check.sh"))
