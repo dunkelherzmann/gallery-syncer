@@ -1,4 +1,0 @@
-- [x] 2026-12-06 (Mac, Linux, Windows): **The app's words follow the apps that move photos.** The terms table (`docs/terms.md`) checks the window's words against Immich, Google, Apple, rclone and the platform guides. Renamed: Google Cloud client → OAuth client (Google's word, and the setup guide's), Apple Export → iCloud Photos Copy (Apple calls it a copy of your data, never an export), with No copy chosen and Apple's copy in messages and help. The `import-apple-export` command and saved settings keep their names; As the System stays (his words).
-  - [x] Mac
-  - [x] Linux
-  - [x] Windows

@@ -1,3 +1,0 @@
-- [x] 2026-12-06 (Mac, Linux): **check.sh fails its own test since the machine-down change** (*found in check*). The Mac step now starts with `node --test scripts/check-down-test.mjs`, but `core/tests/check_script.rs` runs check.sh in a scratch copy without that file or node on its PATH, so both of its tests failed (Mac exit 127, Linux exit 1) and every check.sh run read FAILED. The test now gives check.sh a node stand-in, as it does for cargo and gitleaks.
-  - [x] Mac
-  - [x] Linux
