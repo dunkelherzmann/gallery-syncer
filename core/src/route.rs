@@ -143,7 +143,7 @@ pub fn destination(place: &Place, server: Option<&Server>, google: Option<&crate
         }
         Place::Photos(_) => Ok(Arc::new(crate::photos::PhotosDestination::new(&scratch.join("photos")))),
         Place::Takeout(_) => Err("Google Takeout can only be a source. To send to Google Photos, choose Google Photos.".into()),
-        Place::AppleExport(_) => Err("Apple's export can only be a source.".into()),
+        Place::AppleExport(_) => Err("Apple's copy can only be a source.".into()),
         Place::Files(_) => Err("Dropped files can only be a source.".into()),
         Place::GooglePhotos(one_album) => {
             let account = google.ok_or(NOT_SIGNED_IN_GOOGLE)?;

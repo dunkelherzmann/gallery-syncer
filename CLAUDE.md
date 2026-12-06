@@ -59,7 +59,7 @@ findings fnd_1–17).
 - Worker clone `~/Projects/gallery-syncer` on machine `linux` (send commits as an incremental `git bundle`
   with `mc-exec linux --put`, then `git fetch` it there). `linux/scripts/build.sh --install` builds and installs the
   Flatpak `org.gallerysyncer.app`; snapshots in `app/tests/snapshots-linux` (drawn on the worker, never on the Mac).
-- Apple Export source (`core/src/apple_export.rs`): in the From list on Linux (in place of iCloud Photos) and on Windows.
+- iCloud Photos Copy source (`core/src/apple_export.rs`): in the From list on Linux (in place of iCloud Photos) and on Windows.
 
 ## Windows (from branch `windows-port`, merged into `prototype`)
 - Built and tested on the Windows worker through Master Control, in `%USERPROFILE%\Projects\gallery-syncer-windows`

@@ -82,8 +82,8 @@ pub enum SourceKind {
 }
 
 impl SourceKind {
-    /// The From list: iCloud Photos is the Photos library on the Mac, the iCloud for Windows folder or Apple's export
-    /// on Windows, and Apple's export on Linux.
+    /// The From list: iCloud Photos is the Photos library on the Mac, the iCloud for Windows folder or Apple's copy
+    /// on Windows, and Apple's copy on Linux.
     #[cfg(target_os = "macos")]
     pub const ALL: &[SourceKind] = &[SourceKind::Folder, SourceKind::Photos, SourceKind::Takeout, SourceKind::Immich];
     #[cfg(windows)]
@@ -94,7 +94,7 @@ impl SourceKind {
         match self {
             SourceKind::Folder => "Folder",
             SourceKind::Photos => "iCloud Photos",
-            SourceKind::AppleExport => "Apple Export",
+            SourceKind::AppleExport => "iCloud Photos Copy",
             SourceKind::Takeout => "Google Takeout",
             SourceKind::Immich => "Immich",
         }
@@ -150,7 +150,7 @@ pub struct Settings {
     pub to_folder: Option<PathBuf>,
     /// The Takeout archives (or unpacked folder) chosen on this computer.
     pub takeout: Vec<PathBuf>,
-    /// The parts of Apple's export (`.zip` files) or the folder they unpack to.
+    /// The parts of Apple's copy (`.zip` files) or the folder they unpack to.
     pub apple_export: Vec<PathBuf>,
     /// From iCloud Photos: also send the original of each edited photo (off by default; spec 3.2).
     pub edited_originals: bool,
@@ -285,7 +285,7 @@ pub enum Dialog {
     /// Restore App Data from this file, after asking.
     Restore(PathBuf),
     Message(String, String),
-    /// Google Account…: the user's own Google Cloud client and the Google sign-in.
+    /// Google Account…: the user's own OAuth client and the Google sign-in.
     GoogleAccount(GoogleSheet),
 }
 
@@ -714,7 +714,7 @@ impl AppState {
         Ok((from, to))
     }
 
-    /// Files and folders dropped on the window: on Google Takeout or Apple Export, archives and unpacked folders are
+    /// Files and folders dropped on the window: on Google Takeout or iCloud Photos Copy, archives and unpacked folders are
     /// that export; anything else becomes the source as it is, one folder as the folder to read.
     fn dropped(&mut self, items: Vec<PathBuf>) {
         let all = |exts: &[&str]| items.iter().all(|p| p.is_dir() || exts.iter().any(|e| p.to_string_lossy().to_lowercase().ends_with(e)));
@@ -804,7 +804,7 @@ impl AppState {
             }
             Command::ChooseSource if self.settings.from == SourceKind::AppleExport => {
                 if !self.running() {
-                    let picked = rfd::FileDialog::new().set_title("Choose the parts of Apple's export").add_filter("Apple's export", &["zip"]).pick_files();
+                    let picked = rfd::FileDialog::new().set_title("Choose the parts of Apple's copy").add_filter("Apple's copy", &["zip"]).pick_files();
                     if let Some(files) = picked.filter(|f| !f.is_empty()) {
                         self.settings.apple_export = files;
                         self.route_changed();
@@ -1398,7 +1398,7 @@ impl AppState {
         let (menu, _) = egui::containers::menu::MenuButton::from_button(Button::new("     ").min_size(vec2(34.0, 30.0))).ui(ui, |ui| {
             ui.set_min_width(240.0);
             item(ui, command, Command::Servers, true, "Servers…", "", "Your saved Immich servers: use one, sign in to another, or sign out.");
-            item(ui, command, Command::GoogleAccount, true, "Google Account…", "", "Your own Google Cloud client and the Google sign-in, for Google Photos, Google Drive and Takeout in Drive.");
+            item(ui, command, Command::GoogleAccount, true, "Google Account…", "", "Your own OAuth client and the Google sign-in, for Google Photos, Google Drive and Takeout in Drive.");
             item(ui, command, Command::Settings, true, "Settings…", &key(ui, &SETTINGS), "Light or dark, and where the app keeps its data.");
             ui.separator();
             ui.menu_button("Transfer", |ui| {
@@ -1507,7 +1507,7 @@ impl AppState {
                 SourceKind::AppleExport => {
                     let parts = &self.settings.apple_export;
                     let text = match parts.as_slice() {
-                        [] => "No export chosen".to_string(),
+                        [] => "No copy chosen".to_string(),
                         [one] => one.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default(),
                         _ => format!("{} parts", parts.len()),
                     };
@@ -1519,7 +1519,7 @@ impl AppState {
                         all
                     });
                     let b = ui.add_enabled(!running, Button::new("Choose…"));
-                    if b.on_hover_text(format!("Choose the .zip parts of Apple's export. You can also drop them, or the unpacked folder, on the window. ({})", key(ui, &OPEN))).clicked() {
+                    if b.on_hover_text(format!("Choose the .zip parts of Apple's copy. You can also drop them, or the unpacked folder, on the window. ({})", key(ui, &OPEN))).clicked() {
                         *command = Some(Command::ChooseSource);
                     }
                 }
@@ -2437,9 +2437,9 @@ impl AppState {
                 }
                 let closed = modal(ui, "google-account", SERVERS_SHEET, |ui| {
                     sheet_title(ui, "Google Account");
-                    grey(ui, "Sending to Google Photos or Google Drive and reading Takeout from Google Drive need your own Google Cloud client. It is free and made once, in about ten minutes.");
+                    grey(ui, "Sending to Google Photos or Google Drive and reading Takeout from Google Drive need your own OAuth client. It is free and made once, in about ten minutes.");
                     ui.add_space(14.0);
-                    field_label(ui, "Google Cloud client");
+                    field_label(ui, "OAuth client");
                     match &client {
                         None => {
                             google_box(ui, RowIcon::Hollow, "No client imported", None, |ui| {
@@ -2535,7 +2535,7 @@ impl AppState {
                     }
                     buttons_gap(ui);
                     ui.horizontal(|ui| {
-                        if ui.add(Button::new("Setup Guide").min_size(vec2(106.0, BUTTON.y))).on_hover_text("Open the step-by-step guide to making your Google Cloud client, in your browser.").clicked() {
+                        if ui.add(Button::new("Setup Guide").min_size(vec2(106.0, BUTTON.y))).on_hover_text("Open the step-by-step guide to making your OAuth client, in your browser.").clicked() {
                             act = Some(GoogleAct::Guide);
                         }
                         button_row(ui, |ui| {

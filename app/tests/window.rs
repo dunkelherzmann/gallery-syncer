@@ -640,7 +640,7 @@ fn icloud_photos_to_immich_ready() {
     results.unwrap();
 }
 
-/// Linux and Windows read iCloud Photos from Apple's export. Linux offers it in place of the Photos library and its
+/// Linux and Windows read iCloud Photos from Apple's copy. Linux offers it in place of the Photos library and its
 /// To list leaves out iCloud Photos, which it can't write into; Windows also keeps iCloud Photos, the iCloud for
 /// Windows folder, both ways (spec 3.3).
 #[test]
@@ -675,7 +675,7 @@ fn apples_export_to_immich_ready() {
         shows(&h, "Ready · 4 to transfer");
         away(&mut h);
         picture(&mut h, &format!("apple-export-ready-{mode}"));
-        // Linux's From and To lists, open: Apple Export in place of iCloud Photos, and no iCloud Photos to send to.
+        // Linux's From and To lists, open: iCloud Photos Copy in place of iCloud Photos, and no iCloud Photos to send to.
         // (Windows draws its own From list in `windows_from_list_and_icloud_not_set_up`.)
         let lists: &[(&str, &str)] = if cfg!(target_os = "linux") {
             &[("Where the photos and videos come from.", "from-list"), ("Where they go. For Immich, the server chosen at the top.", "to-list")]
@@ -1060,7 +1060,7 @@ fn immich_to_icloud_for_windows_names_what_stays_behind() {
     results.unwrap();
 }
 
-/// Windows: the From list (iCloud Photos and Apple Export both there), and the window saying plainly that iCloud for
+/// Windows: the From list (iCloud Photos and iCloud Photos Copy both there), and the window saying plainly that iCloud for
 /// Windows isn't set up when iCloud Photos is chosen without it. The user folder is a test one.
 #[cfg(windows)]
 #[test]
@@ -1085,7 +1085,7 @@ fn windows_from_list_and_icloud_not_set_up() {
         // The From picker: the first picker in the window (To is the second).
         h.query_all_by_role(egui::Role::ComboBox).next().expect("the From picker").click();
         h.run_ok();
-        for k in ["iCloud Photos", "Apple Export", "Google Takeout", "Immich"] {
+        for k in ["iCloud Photos", "iCloud Photos Copy", "Google Takeout", "Immich"] {
             shows(&h, k);
         }
         away(&mut h);
@@ -1163,7 +1163,7 @@ fn the_google_account_sheet_goes_through_its_states() {
         shows(&h, "Import a client file first.");
         assert!(h.get_by_label("Sign In with Google…").accesskit_node().is_disabled(), "no client yet");
         hover(&mut h, "Setup Guide");
-        shows(&h, "Open the step-by-step guide to making your Google Cloud client, in your browser.");
+        shows(&h, "Open the step-by-step guide to making your OAuth client, in your browser.");
         picture(&mut h, &format!("google-account-none-{mode}"));
         // Setup Guide writes the guide as a web page and opens it (here no browser opens).
         h.get_by_label("Setup Guide").click();
