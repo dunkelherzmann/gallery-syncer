@@ -43,7 +43,3 @@
 - [x] 2026-12-06 (Mac, Linux): **check.sh fails its own test since the machine-down change** (*found in check*). The Mac step now starts with `node --test scripts/check-down-test.mjs`, but `core/tests/check_script.rs` runs check.sh in a scratch copy without that file or node on its PATH, so both of its tests failed (Mac exit 127, Linux exit 1) and every check.sh run read FAILED. The test now gives check.sh a node stand-in, as it does for cargo and gitleaks.
   - [x] Mac
   - [x] Linux
-- [ ] 2026-12-07 (Mac, Linux, Windows): **The paused window snapshot shows dates and a hover text that look wrong** (*found in review*, Designer round 2 of the README in #7). Every row of `paused` is dated 3 Aug 2019 10:20, `VID_2024-06-02.mp4` too, and the list shows nine of its ten files. Resume's hover text, "Carry on. (⌥⌘P)", doesn't say what carries on: it should name the paused transfer.
-  - [ ] Mac
-  - [ ] Linux
-  - [ ] Windows
