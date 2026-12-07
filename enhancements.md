@@ -94,3 +94,5 @@
   - [x] Mac
   - [x] Linux
   - [x] Windows
+
+- [x] 2026-12-07: **README in the style of the other apps' pages.** Herbert: "adopt how they styled their pelican-down / README.md and adapt it to our repos so they show in a similar style". A centred header with the icon, badges, a release button, the window picture in light and dark, a four-part feature table, shortcuts, a Status box and the Herb's apps table; the facts stay this repo's own. (#PR)
