@@ -203,7 +203,8 @@ it for suggested albums, then create or skip them. It needs the vault's password
 Claude Code, for example:
 
 ```sh
-claude mcp add gallery-syncer -e GALLERY_SYNCER_PASSWORD=… -- "/Applications/Gallery Syncer.app/Contents/MacOS/gallery-syncer" mcp
+claude mcp add gallery-syncer -e GALLERY_SYNCER_PASSWORD=… -- \
+  "/Applications/Gallery Syncer.app/Contents/MacOS/gallery-syncer" mcp
 ```
 
 This keeps the password in plain text in the assistant's settings file; a safer way is on the list in
@@ -216,15 +217,18 @@ Every version builds from this repository with Rust (rustup).
 **macOS** (Apple silicon, the Xcode Command Line Tools):
 
 ```sh
-macos/scripts/build.sh --install   # builds dist/Gallery Syncer.app and copies it to /Applications
-scripts/check.sh                   # gitleaks, cargo audit, then tests and clippy on the Mac, Linux and Windows
+# build dist/Gallery Syncer.app and copy it to /Applications
+macos/scripts/build.sh --install
+# gitleaks, cargo audit, then tests and clippy on the Mac, Linux and Windows
+scripts/check.sh
 ```
 
 **Linux** (a Flatpak; the script installs `org.flatpak.Builder` and the freedesktop 25.08 SDK for your account if
 they are missing):
 
 ```sh
-sh linux/scripts/build.sh --install   # then: flatpak run org.gallerysyncer.app
+sh linux/scripts/build.sh --install
+flatpak run org.gallerysyncer.app
 ```
 
 **Windows** (the Visual Studio Build Tools): `build.ps1` puts both programs in `dist\` and on the Desktop, and
@@ -270,7 +274,7 @@ Apps by dunkelherzmann, each for macOS, Linux and Windows unless it says otherwi
 | <img src="https://raw.githubusercontent.com/dunkelherzmann/ptz-control/main/linux/res/icons/128.png" alt="" width="40" height="40"> | **[PTZ Control](https://github.com/dunkelherzmann/ptz-control)** | Reads and sets pan, tilt and zoom on ONVIF and Axis cameras | [Available](https://github.com/dunkelherzmann/ptz-control/releases/latest) |
 | <img src="https://raw.githubusercontent.com/dunkelherzmann/herbs-contacts-optimizer/main/app/assets/icon-256.png" alt="" width="40" height="40"> | **[Herb's Contacts Optimizer](https://github.com/dunkelherzmann/herbs-contacts-optimizer)** | Cleans up address books: duplicates, merges, repairs and country codes | [Available](https://github.com/dunkelherzmann/herbs-contacts-optimizer/releases/latest) |
 | <img src="https://raw.githubusercontent.com/dunkelherzmann/master-control/main/app/assets/icon.png" alt="" width="40" height="40"> | **[Master Control](https://github.com/dunkelherzmann/master-control)** | Lets AI coding agents see and drive a computer, and watch what an app does | [Available](https://github.com/dunkelherzmann/master-control/releases/latest) |
-| <img src="https://raw.githubusercontent.com/dunkelherzmann/remixer/main/icon/preview/icon-192.png" alt="" width="40" height="40"> | **[Herb's Remixer](https://github.com/dunkelherzmann/remixer)** | Splits, identifies and tags music (Android) | Early work |
+| <img src="https://raw.githubusercontent.com/dunkelherzmann/remixer/main/icon/preview/icon-192.png" alt="" width="40" height="40"> | **[Herb's Remixer](https://github.com/dunkelherzmann/remixer)** | Splits, identifies and tags music (Android) | Early&nbsp;work |
 
 ## Credits
 
