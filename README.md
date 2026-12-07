@@ -32,11 +32,11 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="app/tests/snapshots/running-dark.png">
-    <img src="app/tests/snapshots/running-light.png" alt="Gallery Syncer's window on a Mac sending a folder to an Immich server: From Folder to Immich at the top, counts of photos, videos, size, already there and to transfer, state filters, and a list of files with their progress bars, one failed file showing its hover card with the server's answer" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="app/tests/snapshots/paused-dark.png">
+    <img src="app/tests/snapshots/paused-light.png" alt="Gallery Syncer's window on a Mac sending a folder to an Immich server, paused: From Folder to Immich at the top, counts of photos, videos, size, already there and to transfer, state filters, and a list of ten files: three with progress bars, one hashing, one done, one already there, one failed with the server's answer, and the rest waiting" width="100%">
   </picture>
   <br>
-  <sub>A folder going to an Immich server: each file's progress, and the server's own answer on a file that failed. Linux and Windows show the same window.</sub>
+  <sub>A folder going to an Immich server, paused: each file's progress, and the server's answer on a file that failed.</sub>
 </p>
 
 <p align="center">
@@ -94,7 +94,7 @@
   Back Up and Restore move that data to another computer, still locked.
 - **Automatic albums** for trips and events, named by a local AI model if you have one, or by Claude through the
   app's MCP server.
-- A simple window that follows your system's light or dark mode: From and To at the top, a list of the files with
+- **A simple window** that follows your system's light or dark mode: From and To at the top, a list of the files with
   their date and state, sorted as you like, and a picture of each file when the pointer rests on its row. Files and folders can be dropped on it.
 - **A command line and an MCP server**, `gallery-syncer`, for scripts and AI assistants.
 
@@ -106,7 +106,7 @@ How it works in full is in [SPECIFICATION.md](SPECIFICATION.md).
 
 | Keys | Does |
 |---|---|
-| ↩, esc | Start, Cancel |
+| ↩︎, esc | Start, Cancel |
 | ⌥⌘P | Pause or Resume |
 | ⌘R | Retry Failed |
 | ⌘O, ⇧⌘O | Choose the source, the destination folder |
@@ -166,7 +166,8 @@ For Windows 10 and 11, 64-bit. The simplest way is the install script. Open Powe
 (right-click Start ▸ **Terminal (Admin)**) and paste:
 
 ```powershell
-irm https://github.com/dunkelherzmann/gallery-syncer/releases/latest/download/install-windows.ps1 | iex
+$r = 'https://github.com/dunkelherzmann/gallery-syncer'
+irm "$r/releases/latest/download/install-windows.ps1" | iex
 ```
 
 It downloads the latest installer, checks it against the release's `SHA256SUMS.txt`, installs the app for all users
