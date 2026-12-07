@@ -33,7 +33,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="app/tests/snapshots/paused-dark.png">
-    <img src="app/tests/snapshots/paused-light.png" alt="Gallery Syncer's window on a Mac sending a folder to an Immich server, paused: From Folder to Immich at the top, counts of photos, videos, size, already there and to transfer, state filters, and a list of ten files: three with progress bars, one hashing, one done, one already there, one failed with the server's answer, and the rest waiting" width="100%">
+    <img src="app/tests/snapshots/paused-light.png" alt="Gallery Syncer's window on a Mac sending a folder to an Immich server, paused: From Folder to Immich at the top, counts of photos, videos, size, already there and to transfer, state filters, and nine of its ten files: three with progress bars, one hashing, one done, one already there, one failed with the server's answer, and the rest waiting" width="100%">
   </picture>
   <br>
   <sub>A folder going to an Immich server, paused: each file's progress, and the server's answer on a file that failed.</sub>
