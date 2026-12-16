@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <!-- Gallery Syncer: a photo joined by a round sync badge, one flat white glyph centred on one saturated tile, in
-       the style of dunkelherzmann's icon references (owner-preferences/references/app-icons, design.md rule 5). Every
+       the style of my icon references (owner-preferences/references/app-icons, design.md rule 5). Every
        badge part is at least 64 units (1 px at 16 px); the 16 and 32 px sizes use icon-small.svg.
        macOS icon grid: an 824-pt rounded square centred on a 1024 canvas. -->
   <rect x="100" y="100" width="824" height="824" rx="185" fill="#2F8CF0"/>

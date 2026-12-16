@@ -104,9 +104,9 @@ A source and destination that are the same place (Immich to Immich, Google to Go
 
 ### 3.3 iCloud Photos on Linux and Windows (fnd_7)
 
-- **Direct route, pending his decision (section 7):** the icloud.com web service, as Fuji (Rust, MIT) does it
+- **Direct route, pending my decision (section 7):** the icloud.com web service, as Fuji (Rust, MIT) does it
   (fnd_14). It reads the library with albums, and uploads files whose date and location iCloud reads from the
-  file itself; it can set favourites afterwards. It needs his Apple ID sign-in with two-factor authentication,
+  file itself; it can set favourites afterwards. It needs my Apple ID sign-in with two-factor authentication,
   "Access iCloud Data on the Web" when Advanced Data Protection is on, and it goes against Apple's terms on
   automated access.
 - The supported route without that is **Apple's data export** (privacy.apple.com → "Transfer a copy of your data" / "Request a
@@ -287,7 +287,7 @@ AI service.
     JSON with a fixed schema. The Settings window picks the address and model; nothing is sent until a model is
     chosen.
   - Testing here covers the MCP server with Claude Code and the local route with Ollama. Other MCP clients follow
-    the same standard but aren't installed on dunkelherzmann's machines (his rule), so they are listed as "should work,
+    the same standard but aren't installed on my machines (my rule), so they are listed as "should work,
     untested". Paid cloud AI keys are not offered (no added cost).
 - **Suggest, then create.** The app lists suggested albums with their photo counts and a few thumbnails, all
   ticked; the user unticks what they don't want and presses Create. Each album the app makes is marked "Made by

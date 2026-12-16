@@ -46,7 +46,7 @@ beside each PNG). Markers on the pictures match the rows of `references.md`.
      found", e.g. "Signed in · 3 archives found"; "Not signed in" opens Google Account…) or **Files on this
      computer** (then "N archives" or the folder, and Choose…, which picks several `.zip`/`.tgz` files or an
      unpacked folder).
-   - Pending dunkelherzmann's decision (spec 3.3): on Linux and Windows the From list would also hold **iCloud Photos
+   - Pending my decision (spec 3.3): on Linux and Windows the From list would also hold **iCloud Photos
      (web)**, read through icloud.com, with an Apple ID sign-in sheet (two-factor code included) mocked later,
      before it is built.
    - To: Immich, iCloud Photos (Mac), Google Photos, Google Drive, Folder. To = Immich has no slot: the server is
@@ -73,7 +73,7 @@ beside each PNG). Markers on the pictures match the rows of `references.md`.
    "Reading archive 2 of 3" while a source is read), speed and time left · Start (the default button when ready, dimmed while running or with nothing to transfer) ·
    Pause (Resume when paused) · Clear (empties the list and forgets the source, back to the drop box; the
    destination stays; dimmed while running or with nothing to clear) · Cancel, in that order from the left
-   (dunkelherzmann's order, 2026-11-29).
+   (my order, 2026-11-29).
 
 ## ☰ menu
 
@@ -86,7 +86,7 @@ Round 5 (automatic albums, pending approval): **Automatic Albums… (⇧⌘L)** 
 Settings… (`auto-albums-menu`). It is dimmed while signed out, with the reason in its hover text.
 
 The Transfer, Edit and View submenus are new in this round: the spec says every command has a menu item, and
-these carry them. The spec's ☰ list needs them added once dunkelherzmann approves.
+these carry them. The spec's ☰ list needs them added once I approve.
 
 **Mocked later, before they are built:** Google Account…. (Servers…, Settings…, About, Help and the Administrator
 Password sheets are drawn in round 4, below.)
@@ -368,7 +368,7 @@ block with its button at the right); its height follows its content (32 pt, then
      refused the sign-in: this account isn't a test user of your client." (access blocked), "You declined access
      in the browser." (access denied) · **Sign In with Google…**.
 5. The section gap above it (as between the client and account boxes), only when signed in and Google said the sign-in is time-limited (the token answer carries
-   `refresh_token_expires_in`; unknown until checked with his client), a notice line in the main window's style:
+   `refresh_token_expires_in`; unknown until checked with my client), a notice line in the main window's style:
    "Your client is in Testing, so Google ends this sign-in after 7 days (on <date>). Publishing it in Google Cloud
    stops that; the guide shows how."
 6. **Setup Guide** (bottom left) · **Done** (default, bottom right; esc and ↩).

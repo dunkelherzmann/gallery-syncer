@@ -826,7 +826,7 @@ fn about_shows_the_version_this_was_built_as() {
     shows(&h, &format!("Version {}", repository::version()));
 }
 
-/// The small sheets as dunkelherzmann approved them (design/unlock-*, choose-password-*, servers-*, settings-*, about-*,
+/// The small sheets as I approved them (design/unlock-*, choose-password-*, servers-*, settings-*, about-*,
 /// help-*), each in both appearances.
 #[test]
 fn the_small_sheets_match_their_mockups() {

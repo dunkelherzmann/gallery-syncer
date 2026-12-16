@@ -5,7 +5,7 @@
 //! when read. As a destination each file is put in the folder, which iCloud for Windows uploads; iCloud then keeps
 //! only what is inside the file, so the capture date also becomes the file's modified time. Albums, favourites,
 //! descriptions and places not in the file need the Mac. Like iCloud Photos on the Mac, the app remembers what it
-//! sent (dunkelherzmann's choice, 2026-11-28): Apple's folder can hold cloud-only files, and checking each by its checksum
+//! sent (my choice, 2026-11-28): Apple's folder can hold cloud-only files, and checking each by its checksum
 //! would download the whole library.
 
 use crate::asset::{self, Asset};

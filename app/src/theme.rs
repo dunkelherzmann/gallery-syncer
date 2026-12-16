@@ -1,4 +1,4 @@
-//! The window's colours for light and dark, from Herb's Cash Flow's so his apps look alike, with the thin borders
+//! The window's colours for light and dark, from Herb's Cash Flow's so my apps look alike, with the thin borders
 //! of Gallery Syncer's mockups.
 
 use egui::{Color32, CornerRadius, Stroke};

@@ -204,7 +204,7 @@ fn google_photos_needs_a_client_and_a_sign_in_then_takes_a_folder_once() {
     assert_eq!(json(&o)["summary"]["done"], 2);
     let uploads = seen.lock().unwrap().iter().filter(|r| r.starts_with("POST /v1/uploads")).count();
     assert_eq!(uploads, 2);
-    // Google shows the app only what it made, so a second run goes by the app's record (CLAUDE.md, dunkelherzmann's rule).
+    // Google shows the app only what it made, so a second run goes by the app's record (CLAUDE.md, my rule).
     let o = gs(d.path(), &to_google, &env);
     assert_eq!(json(&o)["summary"]["already_there"], 2);
     assert_eq!(seen.lock().unwrap().iter().filter(|r| r.starts_with("POST /v1/uploads")).count(), 2, "nothing sent twice");
