@@ -1,4 +1,4 @@
 - [ ] 2026-12-17 (Mac, Linux, Windows): **One-line installers.** dunkelherzmann asked to keep the release downloads and add a command on each platform that fetches and installs the latest binary from GitHub, like Herb's Download Manager's PowerShell installer.
-  - [ ] Mac
-  - [ ] Linux
+  - [x] Mac
+  - [x] Linux
   - [ ] Windows
