@@ -1,7 +1,7 @@
 # Retired releases
 
-I took this release off GitHub on 2026-12-17: its files and sources carried my real name in the copyright lines.
-Version 0.2.37 replaced it, published and checked first. It's the same app, credited to `dunkelherzmann`. The
+I took this release off GitHub on 2026-12-18: its files and sources carried my real name in the copyright lines.
+Version 0.2.45 replaced it, published and checked first. It's the same app, credited to `dunkelherzmann`. The
 latest release is always on the [Releases](https://github.com/dunkelherzmann/gallery-syncer/releases/latest) page.
 
 ## v0.2.0
