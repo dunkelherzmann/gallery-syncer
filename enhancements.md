@@ -104,3 +104,5 @@
   - [ ] Mac
   - [ ] Linux
   - [ ] Windows
+
+- [x] 2026-12-17 **Retire the old releases carrying my name; publish the latest version under the new naming convention.** v0.2.0 is gone from GitHub; 0.2.37 replaced it, credited to `dunkelherzmann` (`docs/releases-retired.md`).
