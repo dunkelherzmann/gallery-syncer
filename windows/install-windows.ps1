@@ -124,7 +124,7 @@ function Install-GallerySyncer {
         if ($sumsText -is [byte[]]) { $sumsText = [Text.Encoding]::ASCII.GetString($sumsText) }
     }
     if (-not $Installer) {
-        $asset = $release.assets | Where-Object { $_.name -like '*-Windows-Setup.exe' } | Select-Object -First 1
+        $asset = $release.assets | Where-Object { $_.name -match '^Gallery-Syncer-[0-9]+(\.[0-9]+)+-Windows-Setup\.exe$' } | Select-Object -First 1
         if (-not $asset) { throw "Release $($release.tag_name) has no Windows installer." }
         $name = $asset.name
         $setup = Join-Path $work $name
@@ -135,7 +135,18 @@ function Install-GallerySyncer {
     # The "downloaded from the internet" mark is what SmartScreen checks: without it the installer runs unprompted.
     Unblock-File $setup
 
-    # 5. A copy installed for this account only is replaced by the all-users one (its data stays in %APPDATA%\Gallery Syncer).
+    # 5. Check the installer where only administrators can change it, then install for all users, silently.
+    if ($SkipChecksum -and $Installer) {
+        Write-Warning 'Not checked against a release (-SkipChecksum).'
+    } else {
+        $line = $sumsText -split "`n" | Where-Object { $_ -match ('\s\*?' + [regex]::Escape($name) + '\s*$') } | Select-Object -Last 1
+        if (-not $line) { throw "SHA256SUMS.txt of $($release.tag_name) has no line for $name; nothing was installed." }
+        $want = ($line -split '\s+')[0].ToLower()
+        $got = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
+        if ($want -ne $got) { throw "$name doesn't match SHA256SUMS.txt of $($release.tag_name) ($got, expected $want); nothing was installed." }
+        Write-Host "Checksum matches SHA256SUMS.txt of $($release.tag_name)."
+    }
+    # 6. A copy installed for this account only is replaced by the all-users one (its data stays in %APPDATA%\Gallery Syncer).
     $mine = Get-ItemProperty "HKCU:\$uninstallKey" -ErrorAction SilentlyContinue
     $old = Get-ItemProperty "HKLM:\$uninstallKey" -ErrorAction SilentlyContinue
     # Only installed copies are closed; a copy run from a zip or a build folder is left alone.
@@ -144,8 +155,11 @@ function Install-GallerySyncer {
         $path = $_.Path; $path -and @($dirs | Where-Object { $path.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) }).Count })
     if ($running) {
         Write-Host "Closing the running $appName for the update."
-        $running | Stop-Process -Force
-        Start-Sleep -Seconds 1
+        foreach ($process in $running) {
+            if (!$process.HasExited -and (!$process.CloseMainWindow() -or !$process.WaitForExit(30000))) {
+                throw "Quit $($process.ProcessName) and try again. Nothing was installed."
+            }
+        }
     }
     if ($mine -and $mine.UninstallString) {
         Write-Host "Removing the copy installed for this account only ($($mine.InstallLocation))."
@@ -169,17 +183,6 @@ function Install-GallerySyncer {
         }
     }
 
-    # 6. Check the installer where only administrators can change it, then install for all users, silently.
-    if ($SkipChecksum -and $Installer) {
-        Write-Warning 'Not checked against a release (-SkipChecksum).'
-    } else {
-        $line = $sumsText -split "`n" | Where-Object { $_ -match ('\s\*?' + [regex]::Escape($name) + '\s*$') } | Select-Object -Last 1
-        if (-not $line) { throw "SHA256SUMS.txt of $($release.tag_name) has no line for $name; nothing was installed." }
-        $want = ($line -split '\s+')[0].ToLower()
-        $got = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
-        if ($want -ne $got) { throw "$name doesn't match SHA256SUMS.txt of $($release.tag_name) ($got, expected $want); nothing was installed." }
-        Write-Host "Checksum matches SHA256SUMS.txt of $($release.tag_name)."
-    }
     $setupArgs = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/ALLUSERS', '/NORESTARTAPPLICATIONS', "/LOG=`"$log`"")
     if ($DesktopShortcut) { $setupArgs += '/MERGETASKS=desktopicon' }
     Write-Host 'Installing for all users...'
@@ -198,7 +201,10 @@ function Install-GallerySyncer {
     Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
 
     # 7. Open it as the signed-in user, not as administrator (Explorer starts it without elevation).
-    Start-Process explorer.exe -ArgumentList "`"$exe`""
+    if ($running) {
+        Write-Host "Reopening $appName."
+        Start-Process explorer.exe -ArgumentList "`"$exe`""
+    }
     Write-Host ''
     Write-Host "$appName $($all.DisplayVersion) is installed in $dir, for all users."
     Write-Host 'It is in the Start menu; Settings > Apps removes it. This window can be closed.'

@@ -307,3 +307,13 @@ AI service.
 - Whether "album per folder" is offered for folder uploads (the Immich CLI has it); not built until asked.
 - How motion photos and GPS fare in Google's upload (unverified in the survey).
 - The data export's layout for Live Photos and edits (unverified).
+
+## Installation
+
+Each release includes the Mac zip, Linux Flatpak, Windows setup and portable zip, plus
+`install-macos.sh`, `install-linux.sh`, `install-windows.ps1` and SHA256SUMS.txt.
+The README commands install the latest release. Saved scripts also accept a version.
+They verify the package before requesting a normal quit, preserve settings and data,
+and reopen a previously running app. Linux waits for the user to quit if the window
+manager cannot close it. Windows installs for all users, macOS prefers /Applications
+with ~/Applications as fallback, and Linux installs for the current user.

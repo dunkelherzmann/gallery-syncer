@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="#downloads"><b>Download Gallery Syncer</b></a> ·
+  <a href="#install"><b>Download Gallery Syncer</b></a> ·
   <a href="https://github.com/dunkelherzmann/gallery-syncer/releases">Releases</a> ·
   <a href="SPECIFICATION.md">Specification</a> ·
   <a href="https://github.com/dunkelherzmann">All of Herb's apps</a>
@@ -132,6 +132,35 @@ How it works in full is in [SPECIFICATION.md](SPECIFICATION.md).
 Sending to Google Photos or Google Drive needs a free Google Cloud project of your own, because Google lets an app sign in only with
 a client its user has set up. [docs/google-cloud-setup.md](docs/google-cloud-setup.md) has every step.
 
+## Install
+
+**Windows** (PowerShell)
+
+```powershell
+irm https://github.com/dunkelherzmann/gallery-syncer/releases/latest/download/install-windows.ps1 | iex
+```
+
+**macOS** (Terminal)
+
+```sh
+curl -fsSL https://github.com/dunkelherzmann/gallery-syncer/releases/latest/download/install-macos.sh | sh
+```
+
+**Linux** (Terminal, with Flatpak installed)
+
+```sh
+curl -fsSL https://github.com/dunkelherzmann/gallery-syncer/releases/latest/download/install-linux.sh | sh
+```
+
+Run the same command to update. The script checks the package against the release's `SHA256SUMS.txt`
+before replacing the app. It keeps your data and settings and reopens the app if it was running.
+On Linux, if the window stays open, quit Gallery Syncer to let the update finish.
+
+Windows asks for administrator access to install in Program Files. On macOS the app goes into
+`/Applications` if writable, otherwise `~/Applications`. Linux installs the Flatpak for your account.
+For a specific release, save the script and run it with `-Version 1.0.1` on Windows or
+`--version 1.0.1` on macOS and Linux, substituting the version you want.
+
 ## Downloads
 
 Prebuilt files for all three systems are on the [Releases](https://github.com/dunkelherzmann/gallery-syncer/releases/latest)
@@ -162,19 +191,9 @@ log out and back in once after the first start.
 
 ### Windows
 
-For Windows 10 and 11, 64-bit. The simplest way is the install script. Open PowerShell as administrator
-(right-click Start ▸ **Terminal (Admin)**) and paste:
+For Windows 10 and 11, 64-bit. The [PowerShell command](#install) removes the download mark
+from the verified installer so SmartScreen leaves it alone. It changes no security settings.
 
-```powershell
-$r = 'https://github.com/dunkelherzmann/gallery-syncer'
-irm "$r/releases/latest/download/install-windows.ps1" | iex
-```
-
-It downloads the latest installer, checks it against the release's `SHA256SUMS.txt`, installs the app for all users
-in Program Files and opens it. SmartScreen doesn't step in, because it only checks files a browser marked as
-downloaded, and the script removes that mark. It changes no security setting. Run it again to update. Notes:
-
-- **Administrator rights are needed.** If you start it without them, Windows asks.
 - **Smart App Control** (Windows 11) blocks every unsigned program. If it's On, the script stops and says so. It
   doesn't turn it off for you.
 

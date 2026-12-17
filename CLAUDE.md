@@ -109,6 +109,7 @@ findings fnd_1–17).
 ## Releases
 - Public repo dunkelherzmann/gallery-syncer (`main` lands with `land.sh`, then `git github-push --allow main` when I ask). A release: `macos/scripts/build.sh --zip`
   on the Mac, `sh linux/scripts/build.sh --bundle` on the Linux worker, `windows\scripts\build.ps1` then
-  `package.ps1` on the Windows worker (Inno Setup 6), all at the same tagged commit; `SHA256SUMS.txt` over the five
-  files (the four builds and `windows/install-windows.ps1`), then `gh release create vX --latest`. Install from the release on each machine
+  `package.ps1` on the Windows worker (Inno Setup 6), all at the same tagged commit; collect the four builds in `dist/` on the Mac.
+  When dunkelherzmann requests publication, `scripts/release.sh` includes the three installers, computes
+  `SHA256SUMS.txt` for all seven files and creates the release. Install from the release on each machine
   (Windows: the README's `irm … | iex` line), never over an app I have open.
