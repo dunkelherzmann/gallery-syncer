@@ -106,3 +106,7 @@
   - [ ] Windows
 
 - [x] 2026-12-17 **Retire the old releases carrying my name; publish the latest version under the new naming convention.** v0.2.0 is gone from GitHub; 0.2.37 replaced it, credited to `dunkelherzmann` (`docs/releases-retired.md`).
+- [x] 2026-12-17 (Mac, Linux, Windows): **One-line installers.** Keep the release downloads and add a command on each platform that fetches and installs the latest binary from GitHub, like Herb's Download Manager's PowerShell installer.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
