@@ -42,7 +42,12 @@ instances() {
         case "$sandbox" in ''|*[!0-9]*|0|1) exit 1 ;; esac
         for child in "$sandbox" $(ps --ppid "$sandbox" -o pid=); do
             case $(readlink "/proc/$child/exe") in
-                */gallery-syncer) echo "$child" ;;
+                */gallery-syncer)
+                    # main.rs opens a window only when argv contains the executable alone.
+                    [ -r "/proc/$child/cmdline" ] || continue
+                    argc=$(tr -cd '\000' < "/proc/$child/cmdline" | wc -c)
+                    if [ "$argc" -eq 1 ]; then echo "$child"; fi
+                    ;;
             esac
         done
     done

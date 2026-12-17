@@ -14,3 +14,5 @@ LC_ALL=C awk '/[^ -~]/ {exit 1}
     /CloseMainWindow/ {closed=NR}
     /Stop-Process/ {exit 1}
     END {if (!verified || closed <= verified) exit 1}' windows/install-windows.ps1
+grep -F 'Uninstall\GallerySyncer' windows/install-windows.ps1
+grep -F '/cmdline' linux/install-linux.sh

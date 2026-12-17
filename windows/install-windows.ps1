@@ -149,9 +149,11 @@ function Install-GallerySyncer {
     # 6. A copy installed for this account only is replaced by the all-users one (its data stays in %APPDATA%\Gallery Syncer).
     $mine = Get-ItemProperty "HKCU:\$uninstallKey" -ErrorAction SilentlyContinue
     $old = Get-ItemProperty "HKLM:\$uninstallKey" -ErrorAction SilentlyContinue
+    # build.ps1 -Install used this key before Inno Setup took over.
+    $legacy = Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\GallerySyncer' -ErrorAction SilentlyContinue
     # Only installed copies are closed; a copy run from a zip or a build folder is left alone.
-    $dirs = @($mine.InstallLocation, $old.InstallLocation) | Where-Object { $_ } | ForEach-Object { $_.TrimEnd('\') + '\' }
-    $running = @(Get-Process 'Gallery Syncer', 'gallery-syncer' -ErrorAction SilentlyContinue | Where-Object {
+    $dirs = @($mine.InstallLocation, $old.InstallLocation, $legacy.InstallLocation) | Where-Object { $_ } | ForEach-Object { $_.TrimEnd('\') + '\' }
+    $running = @(Get-Process 'Gallery Syncer' -ErrorAction SilentlyContinue | Where-Object {
         $path = $_.Path; $path -and @($dirs | Where-Object { $path.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) }).Count })
     if ($running) {
         Write-Host "Closing the running $appName for the update."
