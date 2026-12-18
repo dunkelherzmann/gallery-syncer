@@ -47,7 +47,7 @@
   - [ ] Mac
   - [ ] Linux
   - [ ] Windows
-- [ ] 2026-12-18 (Mac, Linux, Windows): **release.sh doesn't check that the built files say the release's version.** Herb's Terminal's release.sh greps every built program for its version (`version-check`) before it tags; Gallery Syncer's only checks the files exist, so a build that still says an old version could be published. The setup's guard refuses `gh release create` here for that reason. For 0.2.45 the check was done by hand (each program holds "0.2.45"). *Found in the 0.2.45 release*.
-  - [ ] Mac
-  - [ ] Linux
-  - [ ] Windows
+- [x] 2026-12-18 (Mac, Linux, Windows): **release.sh doesn't check that the built files say the release's version.** Herb's Terminal's release.sh greps every built program for its version (`version-check`) before it tags; Gallery Syncer's only checked the files exist, so a build that still said an old version could be published, and the setup's guard refused `gh release create` here. release.sh now runs `scripts/says-version.py` on the Mac and Windows programs, the installer included, and asks the Linux worker about the Flatpak's program; a version is never found as the start of a longer one (0.2.4 in 0.2.45). `scripts/test-says-version.py` tests it (it failed first on the real Mac program, where the version follows another string with no gap). *Found in the 0.2.45 release*, which was held for this and shipped as 0.2.47.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
