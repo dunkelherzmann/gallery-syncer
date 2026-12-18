@@ -12,7 +12,7 @@ findings fnd_1–17).
   --force-device-scale-factor=2 --window-size=1100,720 --screenshot=$PWD/design/X.png file://$PWD/design/X.svg`.
 - `design/layout.md` (parts, hover texts, shortcuts) and `design/references.md` (idea sources) go with them.
 
-## Build state (branch `prototype`; public on GitHub as dunkelherzmann/gallery-syncer; `main` changes through `land.sh` on the local trunk, and reaches GitHub with `git github-push --allow main` only when I ask)
+## Build state (branch `prototype`; public on GitHub as dunkelherzmann/gallery-syncer; `main` changes through `land.sh` on the local trunk, and reaches GitHub with `python3 ~/.agents/library/owner-preferences/scripts/github-push.py --allow main` only when I ask)
 - Done: `core/` (gs-core): `asset` (shared record), `immich` (client), `transfer` (engine: Source/Destination traits,
   3 workers, retries, Live pairs video-first), `folder` and `immich_route` (both directions), `xmp`, `state`,
   `vault`, `store` (data folder, vault-backed saved servers, back up/restore), `route` (places as text → sources and
@@ -107,7 +107,7 @@ findings fnd_1–17).
   that hover a row go through `hover_row`, which waits for the preview's thread, or the picture changes run to run.
 
 ## Releases
-- Public repo dunkelherzmann/gallery-syncer (`main` lands with `land.sh`, then `git github-push --allow main` when I ask). A release: `macos/scripts/build.sh --zip`
+- Public repo dunkelherzmann/gallery-syncer (`main` lands with `land.sh`, then `python3 ~/.agents/library/owner-preferences/scripts/github-push.py --allow main` when I ask). A release: `macos/scripts/build.sh --zip`
   on the Mac, `sh linux/scripts/build.sh --bundle` on the Linux worker, `windows\scripts\build.ps1` then
   `package.ps1` on the Windows worker (Inno Setup 6), all at the same tagged commit; collect the four builds in `dist/` on the Mac.
   When dunkelherzmann requests publication, `scripts/release.sh` includes the three installers, computes
