@@ -47,3 +47,7 @@
   - [ ] Mac
   - [ ] Linux
   - [ ] Windows
+- [ ] 2026-12-18 (Mac, Linux, Windows): **release.sh doesn't check that the built files say the release's version.** Herb's Terminal's release.sh greps every built program for its version (`version-check`) before it tags; Gallery Syncer's only checks the files exist, so a build that still says an old version could be published. The setup's guard refuses `gh release create` here for that reason. For 0.2.45 the check was done by hand (each program holds "0.2.45"). *Found in the 0.2.45 release*.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
