@@ -51,7 +51,8 @@ if [ -e "$target" ]; then
 fi
 
 # Ask only the copy at the installation path to quit. Never force it out.
-running=$(osascript -l JavaScript - "$target" <<'JXA'
+quit_running() {
+    osascript -l JavaScript - "$target" <<'JXA'
 ObjC.import('AppKit')
 function run(argv) {
     const apps = $.NSWorkspace.sharedWorkspace.runningApplications
@@ -65,7 +66,19 @@ function run(argv) {
     return ""
 }
 JXA
-)
+}
+running=$(quit_running)
+# Seconds after a reinstall the Mac may not list a running copy yet: wait for it rather than replace it.
+if [ -z "$running" ] && pgrep -f "$target/Contents/MacOS/gallery-syncer" >/dev/null; then
+    tries=20
+    while [ -z "$running" ]; do
+        [ "$tries" -gt 0 ] || fail "Quit the app and try again"
+        sleep 0.5
+        tries=$((tries - 1))
+        pgrep -f "$target/Contents/MacOS/gallery-syncer" >/dev/null || break
+        running=$(quit_running)
+    done
+fi
 if [ -n "$running" ]; then
     tries=30
     while kill -0 "$running" 2>/dev/null; do
