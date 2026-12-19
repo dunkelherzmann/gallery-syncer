@@ -51,3 +51,5 @@
   - [x] Mac
   - [x] Linux
   - [x] Windows
+- [x] 2026-12-19 (Mac): **The Mac program names the home folder.** The published v0.3.0 Mac zip's `gallery-syncer` holds `/Users/<me>/.cargo/...` paths from panic messages, and so my first name. `macos/scripts/build.sh` now passes `--remap-path-prefix` for `~/.cargo`, `~/.rustup` and the checkout, and refuses to package a program that still contains the home folder (it failed on a build without the remap). The next release carries it.
+  - [x] Mac

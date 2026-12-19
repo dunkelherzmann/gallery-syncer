@@ -11,9 +11,16 @@ cd "$ROOT"
 VERSION="$(scripts/version.sh)"
 APP="$ROOT/dist/Gallery Syncer.app"
 
-cargo build --release -p gallery-syncer
+# Panic messages keep the source paths: name the toolchain and this checkout without the home folder.
+RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$HOME/.rustup=/rustup --remap-path-prefix=$ROOT=/build" \
+    cargo build --release -p gallery-syncer
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+# A public build must not carry this Mac's home folder, which holds my first name.
+if grep -q -a -F "$HOME/" target/release/gallery-syncer; then
+    echo "build.sh: the program still names $HOME; the paths are not remapped" >&2
+    exit 1
+fi
 cp target/release/gallery-syncer "$APP/Contents/MacOS/gallery-syncer"
 sed "s/VERSION/$VERSION/g" macos/Info.plist >"$APP/Contents/Info.plist"
 
