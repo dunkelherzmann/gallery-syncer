@@ -67,15 +67,20 @@ function run(argv) {
 }
 JXA
 }
+# The program at exactly the installation path, with or without arguments.
+seen_running() {
+    pattern=$(printf '%s\n' "$target/Contents/MacOS/gallery-syncer" | sed 's/[][\.*^$+?(){}|]/\\&/g')
+    pgrep -f "^$pattern( |\$)" >/dev/null
+}
 running=$(quit_running)
 # Seconds after a reinstall the Mac may not list a running copy yet: wait for it rather than replace it.
-if [ -z "$running" ] && pgrep -f "$target/Contents/MacOS/gallery-syncer" >/dev/null; then
+if [ -z "$running" ] && seen_running; then
     tries=20
     while [ -z "$running" ]; do
         [ "$tries" -gt 0 ] || fail "Quit the app and try again"
         sleep 0.5
         tries=$((tries - 1))
-        pgrep -f "$target/Contents/MacOS/gallery-syncer" >/dev/null || break
+        seen_running || break
         running=$(quit_running)
     done
 fi

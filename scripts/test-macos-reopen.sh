@@ -44,6 +44,21 @@ ditto -ck --keepParent "Gallery Syncer.app" "download/v1.2.3/$name"
 (cd download/v1.2.3 && shasum -a 256 "$name" > SHA256SUMS.txt)
 cp download/v1.2.3/SHA256SUMS.txt latest/download/
 sed -e "s|^dir=/Applications|dir=$root/Applications|" -e "s|^releases=.*|releases=file://$root|" "$installer" > install
+# A stand-in osascript that lists no running apps for the next $(cat misses) calls, as the Mac does for a
+# moment after a reinstall; then the real one.
+mkdir bin
+cat > bin/osascript <<EOF
+#!/bin/sh
+n=\$(cat "$root/misses" 2>/dev/null || echo 0)
+if [ "\$n" -gt 0 ]; then
+    echo \$((n - 1)) > "$root/misses"
+    cat >/dev/null
+    exit 0
+fi
+exec /usr/bin/osascript "\$@"
+EOF
+chmod +x bin/osascript
+PATH=$root/bin:$PATH
 
 target="$root/Applications/Gallery Syncer.app"
 running() { pgrep -f "$target/Contents/MacOS/gallery-syncer" >/dev/null; }
@@ -59,4 +74,23 @@ for round in 1 2 3 4 5; do
     for _ in $(seq 20); do running && break; sleep 0.5; done
     running || { echo "round $round: not running 10 s after Reopening"; cat log; exit 1; }
 done
-echo "macOS installer reopened the running app 5 times out of 5"
+echo 3 > misses
+sh install > log 2>&1 || { cat log; exit 1; }
+grep -q "Reopening $target" log || { echo "missed scans: the running app was replaced unseen"; cat log; exit 1; }
+for _ in $(seq 20); do running && break; sleep 0.5; done
+running || { echo "missed scans: not running 10 s after Reopening"; cat log; exit 1; }
+
+# A copy at a longer path that ends with the target's is not the target's: install at once.
+kill "$(pgrep -f "^$target/Contents/MacOS/gallery-syncer")"
+for _ in $(seq 20); do running || break; sleep 0.5; done
+mkdir -p "$root/decoy$root/Applications"
+cp -R "Gallery Syncer.app" "$root/decoy$target"
+"$root/decoy$target/Contents/MacOS/gallery-syncer" &
+decoy=$!
+sleep 1
+start=$(date +%s)
+sh install > log 2>&1 || { kill "$decoy"; echo "a copy elsewhere stopped the install"; cat log; exit 1; }
+kill "$decoy"
+[ $(($(date +%s) - start)) -lt 5 ] || { echo "a copy elsewhere made the installer wait"; cat log; exit 1; }
+if grep -q Reopening log; then echo "a copy elsewhere was reopened"; exit 1; fi
+echo "macOS installer reopened the running app 6 times out of 6 and ignored a copy elsewhere"
