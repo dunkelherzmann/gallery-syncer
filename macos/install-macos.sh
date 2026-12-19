@@ -67,10 +67,10 @@ function run(argv) {
 }
 JXA
 }
-# The program at exactly the installation path, with or without arguments.
+# This user's program at exactly the installation path (another user's copy isn't in the Mac's list).
 seen_running() {
     pattern=$(printf '%s\n' "$target/Contents/MacOS/gallery-syncer" | sed 's/[][\.*^$+?(){}|]/\\&/g')
-    pgrep -f "^$pattern( |\$)" >/dev/null
+    pgrep -U "$(id -u)" -f "^$pattern( |\$)" >/dev/null
 }
 running=$(quit_running)
 # Seconds after a reinstall the Mac may not list a running copy yet: wait for it rather than replace it.
