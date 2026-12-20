@@ -12,17 +12,35 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"
 $name = 'Gallery Syncer'
 
+# Panic messages keep the source paths: name the toolchain and this checkout without the home folder.
+$cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+$rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { "$env:USERPROFILE\.rustup" }
+$rustflags = $env:RUSTFLAGS
+$env:RUSTFLAGS = "$rustflags --remap-path-prefix=$cargoHome=/cargo --remap-path-prefix=$rustupHome=/rustup --remap-path-prefix=$root=/build".Trim()
 Push-Location $root
 try {
     cargo build --release -p gallery-syncer
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-} finally { Pop-Location }
+} finally { Pop-Location; $env:RUSTFLAGS = $rustflags }
 
 $release = Join-Path $root 'target\release'
 $dist = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
 Copy-Item (Join-Path $release 'gallery-syncer-window.exe') (Join-Path $dist "$name.exe") -Force
 Copy-Item (Join-Path $release 'gallery-syncer.exe') (Join-Path $dist 'gallery-syncer.exe') -Force
+# A public build must not carry this PC's home folder, which holds a user name.
+# Look for it without the drive letter, in either slash and any case, as Latin-1 so each byte is one character.
+$homeTail = $env:USERPROFILE.Substring(2).TrimEnd('\')
+foreach ($program in "$name.exe", 'gallery-syncer.exe') {
+    $out = Join-Path $dist $program
+    $text = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($out))
+    foreach ($needle in @("$homeTail\", (($homeTail -replace '\\', '/') + '/'))) {
+        if ($text.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+            Remove-Item $out
+            Write-Error "build.ps1: dist\$program still names $env:USERPROFILE; the paths are not remapped"; exit 1
+        }
+    }
+}
 $version = (Get-Item (Join-Path $dist "$name.exe")).VersionInfo.ProductVersion
 Write-Host "Built dist\$name.exe and dist\gallery-syncer.exe ($version)"
 
